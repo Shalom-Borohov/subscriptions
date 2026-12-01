@@ -1,0 +1,239 @@
+.panel {
+  margin-inline: var(--app-gutter);
+  border-radius: var(--app-radius-card);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow-card);
+  overflow: hidden;
+}
+
+.panel:where(ul) {
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel > li + li {
+  border-block-start: 1px solid var(--app-hairline);
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--app-row-height);
+  padding-inline: 16px;
+  box-sizing: border-box;
+  text-align: start;
+}
+
+.list-row + .list-row {
+  border-block-start: 1px solid var(--app-hairline);
+}
+
+.row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row-name {
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-line {
+  overflow: hidden;
+  color: var(--app-ink-soft);
+  font-size: 0.8125rem;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-amount {
+  flex: none;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: end;
+}
+
+.share-dot {
+  flex: none;
+  width: var(--app-dot-size);
+  height: var(--app-dot-size);
+  border-radius: var(--app-radius-pill);
+}
+
+.shade-darkest {
+  background: var(--app-orange-darkest);
+}
+
+.shade-dark {
+  background: var(--app-orange-dark);
+}
+
+.shade-middle {
+  background: var(--app-orange-middle);
+}
+
+.shade-light {
+  background: var(--app-orange-light);
+}
+
+.shade-lightest {
+  background: var(--app-orange-lightest);
+}
+
+.share-dot.shade-lightest {
+  box-shadow: inset 0 0 0 1px var(--app-orange-light);
+}
+
+.shade-other {
+  background: var(--app-other-piece);
+}
+
+.shade-ended {
+  background: var(--app-ended-piece);
+}
+
+.quiet-text {
+  color: var(--app-ink-soft);
+  font-size: 0.8125rem;
+}
+
+.quiet-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--app-tap);
+  color: var(--app-ink-soft);
+  font-size: 0.875rem;
+  text-align: start;
+}
+
+.chevron-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--app-ink-soft);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--app-main-button-height);
+  padding: 0 22px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.primary-button:disabled {
+  opacity: var(--app-disabled-opacity);
+}
+
+.floating-button {
+  position: fixed;
+  inset-inline: var(--app-gutter);
+  inset-block-end: calc(16px + env(safe-area-inset-bottom));
+  z-index: 10;
+  box-shadow: var(--app-shadow-floating);
+  translate: 0 calc(-1 * var(--app-update-bar-clearance));
+  transition:
+    opacity var(--app-press-duration) var(--app-ease-out),
+    scale var(--app-press-scale-duration) var(--app-ease-out),
+    translate var(--app-move-duration) var(--app-ease-drawer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-button {
+    transition: opacity var(--app-press-duration) var(--app-ease-out);
+  }
+}
+
+.quiet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--app-main-button-height);
+  padding: 0 22px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-card);
+  color: var(--app-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: var(--app-shadow-card);
+}
+
+.round-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--app-tap);
+  height: var(--app-tap);
+  border-radius: 50%;
+  color: var(--app-ink);
+}
+
+.primary-button:not(.floating-button),
+.quiet-button,
+.round-button {
+  transition:
+    opacity var(--app-press-duration) var(--app-ease-out),
+    scale var(--app-press-scale-duration) var(--app-ease-out);
+}
+
+.primary-button:active:not(:disabled),
+.quiet-button:active:not(:disabled),
+.round-button:active:not(:disabled) {
+  opacity: 1;
+  scale: var(--app-press-scale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button:not(.floating-button),
+  .quiet-button,
+  .round-button {
+    transition: opacity var(--app-press-duration) var(--app-ease-out);
+  }
+
+  .primary-button:active:not(:disabled),
+  .quiet-button:active:not(:disabled),
+  .round-button:active:not(:disabled) {
+    opacity: var(--app-pressed-opacity);
+    scale: none;
+  }
+}
+
+.empty-note {
+  margin: 0;
+  padding: 32px var(--app-gutter);
+  color: var(--app-ink-soft);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

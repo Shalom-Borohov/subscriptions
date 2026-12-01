@@ -1,0 +1,76 @@
+.home-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--app-tap);
+  padding-inline: var(--app-gutter);
+}
+
+.home-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.home-settings {
+  margin-inline-end: -12px;
+}
+
+.month-summary {
+  padding-inline: var(--app-gutter);
+}
+
+.total-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+
+.total-amount {
+  font-size: 3.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.total-per-month {
+  color: var(--app-ink-soft);
+  font-size: 1.0625rem;
+}
+
+.home-bar {
+  margin-block-start: 12px;
+}
+
+.home-order {
+  margin-block-start: 8px;
+  padding-inline: var(--app-gutter);
+}
+
+.home-rows {
+  margin-block-start: 10px;
+}
+
+.subscription-row .row-text {
+  justify-content: center;
+}
+
+.row-amount.is-soft {
+  color: var(--app-ink-soft);
+}
+
+.home-links {
+  padding-inline: var(--app-gutter);
+  margin-block-start: 4px;
+}
+
+.home-quiet-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ended-rows {
+  margin-block-start: 16px;
+}

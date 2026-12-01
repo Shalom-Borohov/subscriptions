@@ -1,0 +1,182 @@
+:root {
+  --ion-font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Arial Hebrew', sans-serif;
+
+  --app-ground: #f2f3f5;
+  --app-card: #ffffff;
+  --app-ink: #17191c;
+  --app-ink-soft: #5f656d;
+  --app-hairline: #e4e6ea;
+  --app-accent: #c2410c;
+  --app-on-accent: #ffffff;
+  --app-accent-wash: #fdeee5;
+  --app-warning: #b3261e;
+  --app-orange-darkest: #b5390a;
+  --app-orange-dark: #d9541a;
+  --app-orange-middle: #ec7f3f;
+  --app-orange-light: #f4a878;
+  --app-orange-lightest: #f9cfb2;
+  --app-other-piece: #c5c9cf;
+  --app-ended-piece: #c5c9cf;
+  --app-shadow-card: 0 1px 2px rgba(23, 25, 28, 0.05), 0 8px 24px rgba(23, 25, 28, 0.05);
+  --app-shadow-segment: 0 1px 3px rgba(23, 25, 28, 0.12);
+  --app-shadow-floating: 0 6px 16px rgba(194, 65, 12, 0.28);
+  --app-disabled-opacity: 0.45;
+  --app-pressed-opacity: 0.65;
+
+  --app-press-duration: 120ms;
+  --app-press-scale-duration: 150ms;
+  --app-press-scale: 0.96;
+  --app-state-duration: 200ms;
+  --app-move-duration: 240ms;
+  --app-bar-duration: 300ms;
+  --app-sheet-close-duration: 500ms;
+  --app-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --app-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --app-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --app-ease-colour: ease;
+
+  --app-gutter: 16px;
+  --app-radius-card: 18px;
+  --app-radius-control: 14px;
+  --app-radius-track: 10px;
+  --app-radius-segment: 8px;
+  --app-radius-pill: 999px;
+  --app-row-height: 56px;
+  --app-stack-gap: 12px;
+  --app-tap: 44px;
+  --app-back-label-max: 55vw;
+  --app-main-button-height: 50px;
+  --app-bar-height: 16px;
+  --app-bar-gap: 3px;
+  --app-bar-end-radius: 8px;
+  --app-bar-inner-radius: 3px;
+  --app-bar-smallest-piece: 4px;
+  --app-dot-size: 10px;
+  --app-update-bar-clearance: 0px;
+  --app-floating-clearance: calc(var(--app-main-button-height) + 32px + env(safe-area-inset-bottom));
+
+  --ion-color-primary: #c2410c;
+  --ion-color-primary-rgb: 194, 65, 12;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ab390b;
+  --ion-color-primary-tint: #c85424;
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+
+  --ion-background-color: #f2f3f5;
+  --ion-background-color-rgb: 242, 243, 245;
+  --ion-text-color: #17191c;
+  --ion-text-color-rgb: 23, 25, 28;
+  --ion-toolbar-background: var(--app-ground);
+  --ion-toolbar-color: var(--app-ink);
+  --ion-toolbar-border-color: transparent;
+  --ion-item-background: var(--app-card);
+  --ion-overlay-background-color: #ffffff;
+  --ion-backdrop-color: #17191c;
+}
+
+body {
+  background: var(--app-ground);
+  color: var(--app-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  caret-color: var(--app-accent);
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+button,
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--app-press-duration) var(--app-ease-out);
+}
+
+button:active:not(:disabled),
+a:active {
+  opacity: var(--app-pressed-opacity);
+}
+
+::selection {
+  background: var(--app-accent-wash);
+  color: var(--app-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+ion-content::part(scroll) {
+  scrollbar-width: none;
+}
+
+ion-back-button {
+  --color: var(--app-ink-soft);
+}
+
+ion-back-button::part(text) {
+  max-inline-size: var(--app-back-label-max);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+ion-modal {
+  --background: var(--app-card);
+}
+
+ion-modal ion-content,
+ion-modal ion-toolbar {
+  --background: var(--app-card);
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+.page-body {
+  min-height: 100%;
+  padding: env(safe-area-inset-top) 0 calc(var(--app-update-bar-clearance) + env(safe-area-inset-bottom) + 24px);
+  box-sizing: border-box;
+}
+
+.page-body.has-floating-button {
+  padding-bottom: calc(var(--app-update-bar-clearance) + var(--app-floating-clearance));
+}
+
+.page-title {
+  margin: 0;
+  padding: 4px var(--app-gutter) 0;
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.section-heading {
+  margin: 20px var(--app-gutter) 8px;
+  color: var(--app-ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}

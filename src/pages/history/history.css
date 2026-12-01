@@ -1,0 +1,109 @@
+.year-summary {
+  padding-inline: var(--app-gutter);
+}
+
+.year-total-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.year-total {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.year-label {
+  color: var(--app-ink-soft);
+  font-size: 1.0625rem;
+}
+
+.average-line {
+  margin: 6px 0 0;
+  color: var(--app-ink-soft);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.month-list {
+  margin-block-start: 18px;
+}
+
+.earlier-year {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 28px;
+}
+
+.month-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding-inline: 16px;
+  box-sizing: border-box;
+}
+
+.month-block {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 144px;
+  min-width: 0;
+}
+
+.month-name {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.month-change {
+  display: flex;
+  min-width: 0;
+  color: var(--app-ink-soft);
+  font-size: 0.75rem;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.month-change-text {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.month-change-more {
+  flex: none;
+}
+
+.bar-track {
+  flex: 1;
+  min-width: 0;
+}
+
+.month-bar {
+  display: block;
+  width: var(--month-share);
+  min-width: 10px;
+  height: 10px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-orange-dark);
+}
+
+.this-month-bar {
+  background: var(--app-orange-darkest);
+}
+
+.month-amount {
+  flex: none;
+  min-width: 72px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: end;
+  white-space: nowrap;
+}

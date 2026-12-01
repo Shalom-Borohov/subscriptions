@@ -1,0 +1,120 @@
+.subscription-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.subscription-head {
+  padding-inline: var(--app-gutter);
+}
+
+.subscription-name {
+  margin: 0;
+  padding-block-start: 4px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 34px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.subscription-details,
+.share-line,
+.subscription-note {
+  margin: 4px 0 0;
+  color: var(--app-ink-soft);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.price-amount {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.price-beside {
+  color: var(--app-ink-soft);
+  font-size: 1.0625rem;
+}
+
+.subscription-bar {
+  margin-block-start: 12px;
+}
+
+.share-line {
+  margin-block-start: 8px;
+}
+
+.add-day-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--app-tap);
+  padding-inline: 0;
+  color: var(--app-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.subscription-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price-history-row {
+  min-height: 48px;
+  color: var(--app-ink-soft);
+}
+
+.price-history-row .row-amount {
+  font-weight: 500;
+}
+
+.price-history-row:has(.is-current-price) {
+  color: var(--app-ink);
+}
+
+.price-history-row:has(.is-current-price) .row-amount {
+  font-weight: 700;
+}
+
+.remove-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--app-ink-soft);
+}
+
+.change-price-row {
+  min-height: 52px;
+  color: var(--app-ink);
+  font-weight: 700;
+}
+
+.change-price-row .row-name {
+  font-weight: 700;
+}
+
+.cost-line {
+  margin: 10px var(--app-gutter) 0;
+  color: var(--app-ink-soft);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.subscription-end {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: auto;
+  padding: 24px var(--app-gutter) 0;
+}
