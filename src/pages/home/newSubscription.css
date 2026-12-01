@@ -1,0 +1,36 @@
+.new-subscription-body .name-field {
+  min-height: 56px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.more-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding-inline: 16px;
+  border: 1px solid var(--app-hairline);
+  border-radius: var(--app-radius-control);
+  background: var(--app-card);
+  text-align: start;
+}
+
+.more-chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--app-ink-soft);
+  rotate: -90deg;
+  transition: rotate var(--app-state-duration) var(--app-ease-out);
+}
+
+.more-row[aria-expanded='true'] .more-chevron {
+  rotate: 90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-chevron {
+    transition: none;
+  }
+}

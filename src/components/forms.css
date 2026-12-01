@@ -1,0 +1,55 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-hint {
+  padding: 0 6px;
+}
+
+.field-problem {
+  color: var(--app-warning);
+  font-size: 0.8125rem;
+}
+
+.field[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px var(--app-warning);
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.price-field.field {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: end;
+}
+
+.currency-choice {
+  flex: none;
+  width: 104px;
+}
+
+.field.month-field,
+select.field {
+  --chevron-inset: 14px;
+
+  appearance: none;
+  padding-inline-end: calc(var(--chevron-inset) * 2 + 12px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235f656d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right var(--chevron-inset) center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+}
+
+.field.month-field:dir(rtl),
+select.field:dir(rtl) {
+  background-position: left var(--chevron-inset) center;
+}
