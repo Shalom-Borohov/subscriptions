@@ -20,26 +20,26 @@ export function HomePage() {
   const router = useIonRouter()
   const toast = useMessageToast(ABOVE_NEW_SUBSCRIPTION_BUTTON)
   const [isSheetOpen, setSheetOpen] = useState(false)
-  const savedName = useRef<string>(undefined)
+  const savedMessage = useRef<string>(undefined)
 
   function openSheet() {
     holdKeyboard()
     setSheetOpen(true)
   }
 
-  function closeAfterSave(name: string) {
-    savedName.current = name
+  function closeAfterSave(name: string, isEnded: boolean) {
+    savedMessage.current = isEnded ? HOME_COPY.addedToEnded(name) : COMMON_COPY.added(name)
     setSheetOpen(false)
   }
 
   function sheetClosed() {
-    const name = savedName.current
+    const message = savedMessage.current
 
-    savedName.current = undefined
+    savedMessage.current = undefined
     setSheetOpen(false)
 
-    if (name !== undefined) {
-      void toast(COMMON_COPY.added(name))
+    if (message !== undefined) {
+      void toast(message)
     }
   }
 

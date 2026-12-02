@@ -1,4 +1,4 @@
-import { type Ref, useId } from 'react'
+import { type ReactNode, type Ref, useId } from 'react'
 import { COMMON_COPY } from '../copy/common'
 import type { MonthKey } from '../domain/month'
 import { CATEGORY_MAX_LENGTH, NOTE_MAX_LENGTH, PAID_WITH_MAX_LENGTH } from '../domain/types'
@@ -19,6 +19,7 @@ type DetailsFieldsProps = {
   draft: DetailsDraft
   defaultStartMonth: MonthKey
   latestStartMonth?: MonthKey
+  afterStartMonth?: ReactNode
   billingDayRef?: Ref<HTMLSelectElement>
   categoryChoices: string[]
   paidWithChoices: string[]
@@ -45,6 +46,7 @@ export function DetailsFields({
   draft,
   defaultStartMonth,
   latestStartMonth,
+  afterStartMonth,
   billingDayRef,
   categoryChoices,
   paidWithChoices,
@@ -63,6 +65,7 @@ export function DetailsFields({
         latest={latestStartMonth}
         onChange={(startMonth) => change({ startMonth })}
       />
+      {afterStartMonth}
       <label className="form-field">
         <span className="field-label">{COMMON_COPY.billingDay}</span>
         <select

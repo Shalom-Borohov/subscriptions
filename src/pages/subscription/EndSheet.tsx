@@ -39,7 +39,7 @@ function EndForm({ subscription, thisMonth, onClose }: Omit<EndSheetProps, 'isOp
       <IonContent>
         <div className="sheet-body">
           <MonthField
-            label={SUBSCRIPTION_COPY.lastMonth}
+            label={COMMON_COPY.lastMonth}
             month={lastMonth}
             defaultMonth={presetMonth}
             earliest={earliestEndMonth(subscription)}
