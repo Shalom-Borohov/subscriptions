@@ -1,4 +1,5 @@
-import type { Currency, DollarRate, Subscription, Terms } from '../../src/domain/types'
+import { minorUnits } from '../../src/domain/money'
+import type { Currency, DollarRate, Salary, Subscription, Terms } from '../../src/domain/types'
 
 export const monthlyTerms = (fromMonth: string, amountInMinorUnits: number, currency: Currency = 'ILS'): Terms => ({
   fromMonth,
@@ -31,3 +32,8 @@ export function subscription({ terms, ...parts }: SubscriptionParts): Subscripti
 }
 
 export const dollarRate = (fromMonth: string, shekelsPerDollar: number): DollarRate => ({ fromMonth, shekelsPerDollar })
+
+export const salary = (fromMonth: string, shekels: number): Salary => ({
+  fromMonth,
+  amountInMinorUnits: minorUnits(shekels),
+})

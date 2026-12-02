@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '../../src/data/db'
+import { allRecords } from '../../src/data/recordsContext'
 import { EXPORT_BUTTON, HOME_HASH, openAppAt, sharedArchive, silenceRenderErrors } from '../helpers/recovery'
 import { stubShare } from '../helpers/share'
 
@@ -44,6 +45,32 @@ async function storeWithSubscriptionsKeyedDifferently() {
   request.result.close()
 }
 
+async function storeOfFirstSchema() {
+  const request = indexedDB.open(db.name, STORED_VERSION_OF_FIRST_SCHEMA)
+
+  request.onupgradeneeded = () => {
+    request.result.createObjectStore(SUBSCRIPTIONS_STORE, { keyPath: 'id' }).add(netflix)
+    request.result.createObjectStore(RATES_STORE, { keyPath: 'fromMonth' }).add(rate)
+  }
+
+  await requestDone(request)
+  request.result.close()
+}
+
+describe('a database from before salaries', () => {
+  beforeEach(async () => {
+    db.close()
+    await requestDone(indexedDB.deleteDatabase(db.name))
+    await storeOfFirstSchema()
+  })
+
+  it('opens with its subscriptions and rate, and no salary yet', async () => {
+    await db.open()
+
+    expect(await allRecords()).toEqual({ subscriptions: [netflix], dollarRates: [rate], salaries: [] })
+  })
+})
+
 describe('a database the app cannot upgrade', () => {
   silenceRenderErrors()
 
@@ -67,6 +94,7 @@ describe('a database the app cannot upgrade', () => {
 
     expect(data.subscriptions).toEqual(SUBSCRIPTION_ROWS)
     expect(data.dollarRates).toEqual([rate])
+    expect(data.salaries).toEqual([])
   })
 
   it('leaves the database at the version on the phone', async () => {

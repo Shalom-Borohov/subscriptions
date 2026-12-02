@@ -3,11 +3,12 @@ import { ChoiceGroup } from '../../components/ChoiceGroup'
 import { ChevronIcon } from '../../components/icons'
 import { useToday } from '../../components/useToday'
 import { COMMON_COPY } from '../../copy/common'
+import { salaryInMonth } from '../../domain/cost'
 import { historyYears } from '../../domain/history'
 import { endedSubscriptions, homeBar, homeEntries, homeTotal, LIST_ORDERS, type ListOrder } from '../../domain/homeList'
 import { monthOf } from '../../domain/month'
 import type { Records } from '../../domain/types'
-import { ENDED_PATH, HISTORY_PATH, subscriptionPath } from '../../navigation/paths'
+import { ENDED_PATH, HISTORY_PATH, SETTINGS_PATH, subscriptionPath } from '../../navigation/paths'
 import { HOME_COPY } from './copy'
 import { HomeRows } from './HomeRows'
 import { MonthSummary } from './MonthSummary'
@@ -33,7 +34,7 @@ function QuietLink({ text, count, onTap }: { text: string; count?: number; onTap
 }
 
 export function HomeContent({ records }: { records: Records }) {
-  const { subscriptions, dollarRates } = records
+  const { subscriptions, dollarRates, salaries } = records
   const router = useIonRouter()
   const today = useToday()
   const [order, chooseOrder] = useListOrder()
@@ -84,7 +85,9 @@ export function HomeContent({ records }: { records: Records }) {
         entries={entries}
         pieces={homeBar(subscriptions, today, dollarRates)}
         total={homeTotal(subscriptions, today, dollarRates)}
+        salaryInMinorUnits={salaryInMonth(salaries, monthOf(today))}
         onOpenHistory={() => router.push(HISTORY_PATH)}
+        onOpenSettings={() => router.push(SETTINGS_PATH)}
       />
       <ChoiceGroup
         className="home-order"

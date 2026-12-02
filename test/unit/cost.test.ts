@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { costSinceStart, monthTotal, rateInMonth, spreadInMonth } from '../../src/domain/cost'
-import { perMonthShekels, perYearShekels } from '../../src/domain/money'
+import { costSinceStart, monthTotal, rateInMonth, salaryInMonth, spreadInMonth } from '../../src/domain/cost'
+import { perMonthShekels, perYearShekels, shareOfSalary } from '../../src/domain/money'
 import { endSubscription } from '../../src/domain/periods'
 import { changeTerms } from '../../src/domain/terms'
-import { dollarRate, monthlyTerms, subscription, yearlyTerms } from '../helpers/records'
+import { dollarRate, monthlyTerms, salary, subscription, yearlyTerms } from '../helpers/records'
 
 const rates = [dollarRate('2026-01', 3.7), dollarRate('2026-12', 3.6)]
 
@@ -60,6 +60,22 @@ describe("a month's total", () => {
 
     expect(spreadInMonth(netflix, '2026-07', [])).toBe(4690 * 12)
     expect(spreadInMonth(changeTerms(netflix, monthlyTerms('2026-12', 5990)), '2026-11', [])).toBe(5490 * 12)
+  })
+})
+
+describe('the salary', () => {
+  const salaries = [salary('2026-03', 12000), salary('2026-11', 14000)]
+
+  it('applies from its month on, and a month before the first has none', () => {
+    expect(salaryInMonth(salaries, '2026-02')).toBeUndefined()
+    expect(salaryInMonth(salaries, '2026-03')).toBe(1200000)
+    expect(salaryInMonth(salaries, '2026-10')).toBe(1200000)
+    expect(salaryInMonth(salaries, '2026-12')).toBe(1400000)
+  })
+
+  it('is what a month of subscriptions is measured against', () => {
+    expect(shareOfSalary({ twelfths: 49100 * 12, isApproximate: false }, 1400000)).toBeCloseTo(0.0351)
+    expect(shareOfSalary({ twelfths: 1500000 * 12, isApproximate: false }, 1200000)).toBe(1.25)
   })
 })
 

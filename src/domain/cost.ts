@@ -2,7 +2,7 @@ import { addSpreads, MONTHS_IN_YEAR, NO_SPREAD, type Spread } from './money'
 import { entryInMonth, type MonthKey } from './month'
 import { isRunningIn, runningMonths } from './periods'
 import { termsInMonth } from './terms'
-import type { DollarRate, Subscription, Terms } from './types'
+import type { DollarRate, Salary, Subscription, Terms } from './types'
 
 const YEARLY_SHARE = 1
 
@@ -10,6 +10,9 @@ const NO_COST = 0
 
 export const rateInMonth = (rates: readonly DollarRate[], month: MonthKey) =>
   (entryInMonth(rates, month) ?? rates[0])?.shekelsPerDollar
+
+export const salaryInMonth = (salaries: readonly Salary[], month: MonthKey) =>
+  entryInMonth(salaries, month)?.amountInMinorUnits
 
 export function agorotOf(terms: Terms, rates: readonly DollarRate[], month: MonthKey) {
   if (terms.currency === 'ILS') {

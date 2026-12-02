@@ -16,6 +16,8 @@ export const HOME_COPY = {
   barLabel: (shares: string[]) => `חלוקת הסכום החודשי: ${shares.join(', ')}`,
   barShare: (name: string, percent: string) => `${name} ${percent}`,
   leadsTo: (place: string) => `, ${place}`,
+  subscriptionsAre: 'המנויים הם',
+  ofSalary: 'מהמשכורת',
   perMonthOfYearly: 'לחודש',
   perYearOfYearly: 'לשנה',
   noBillingDay: 'בלי יום חיוב',

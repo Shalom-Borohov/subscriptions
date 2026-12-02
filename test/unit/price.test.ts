@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parsedRate, priceInMinorUnits } from '../../src/domain/price'
+import { parsedRate, priceInMinorUnits, salaryInMinorUnits } from '../../src/domain/price'
 
 describe('a typed price', () => {
   it('becomes whole agorot or cents', () => {
@@ -29,5 +29,29 @@ describe('a typed dollar rate', () => {
     expect(parsedRate('3,6512')).toBe(3.6512)
     expect(parsedRate('0')).toBeUndefined()
     expect(parsedRate('₪ 3.7')).toBe(3.7)
+  })
+})
+
+describe('a typed salary', () => {
+  it('takes whole shekels, with or without thousands commas, a sign and spaces', () => {
+    expect(salaryInMinorUnits('14000')).toBe(1400000)
+    expect(salaryInMinorUnits('14,000')).toBe(1400000)
+    expect(salaryInMinorUnits('₪ 14,000')).toBe(1400000)
+    expect(salaryInMinorUnits('1,000,000')).toBe(100000000)
+  })
+
+  it('reads a whole amount pasted with zero agorot', () => {
+    expect(salaryInMinorUnits('14,000.00')).toBe(1400000)
+    expect(salaryInMinorUnits('14000.0')).toBe(1400000)
+  })
+
+  it('is refused with agorot, a dollar sign, a misplaced comma, zero, above a million or not a number', () => {
+    expect(salaryInMinorUnits('14000.5')).toBeUndefined()
+    expect(salaryInMinorUnits('$14,000')).toBeUndefined()
+    expect(salaryInMinorUnits('14,00')).toBeUndefined()
+    expect(salaryInMinorUnits('0')).toBeUndefined()
+    expect(salaryInMinorUnits('1000001')).toBeUndefined()
+    expect(salaryInMinorUnits('abc')).toBeUndefined()
+    expect(salaryInMinorUnits('')).toBeUndefined()
   })
 })

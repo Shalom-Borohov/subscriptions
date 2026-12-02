@@ -28,12 +28,13 @@ export async function readRawStoredData() {
     const readAll = (name: string): Promise<unknown[]> =>
       storedNames.includes(name) ? requestResult(transaction.objectStore(name).getAll()) : Promise.resolve([])
 
-    const [subscriptions, dollarRates] = await Promise.all([
+    const [subscriptions, dollarRates, salaries] = await Promise.all([
       readAll(db.subscriptions.name),
       readAll(db.dollarRates.name),
+      readAll(db.salaries.name),
     ])
 
-    return { subscriptions, dollarRates }
+    return { subscriptions, dollarRates, salaries }
   } finally {
     connection.close()
   }

@@ -34,6 +34,7 @@ A private list the owner keeps by hand. It doesn't connect to a bank, a card or 
 
 - A subscription has a name, a price in ₪ or $, a monthly or yearly cycle, a billing day, a start month, a category, "paid with" and a note. Only the name and the price are required.
 - Totals are in ₪. A dollar price is converted with one rate the owner types in settings, and a total that includes one shows ≈.
+- An optional monthly salary, typed in settings; home then shows what share of it the subscriptions take, without the salary itself.
 - The headline total is a monthly average of the active subscriptions: a yearly one counts at its price ÷ 12, and shows both figures wherever it appears.
 - "What charges next" orders subscriptions by their next charge date and shows a yearly one at its full price.
 - History is per month: a past month costs the sum of what was active in it at that month's price and that month's rate.

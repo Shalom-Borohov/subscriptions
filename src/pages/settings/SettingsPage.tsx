@@ -6,6 +6,7 @@ import { BackupTile } from './BackupTile'
 import { SETTINGS_COPY } from './copy'
 import { DollarRateTile } from './DollarRateTile'
 import { FeedbackTile } from './FeedbackTile'
+import { SalaryTile } from './SalaryTile'
 import './settings.css'
 
 export function SettingsPage() {
@@ -16,6 +17,7 @@ export function SettingsPage() {
         <div className="page-body">
           <h1 className="page-title">{SETTINGS_COPY.title}</h1>
           <div className="settings-stack">
+            <SalaryTile />
             <DollarRateTile />
             <BackupTile />
             <FeedbackTile />

@@ -1,8 +1,9 @@
 import { strFromU8, strToU8, unzipSync, Zip, ZipDeflate } from 'fflate'
-import { array, type InferOutput, literal, number, object, parse, parseJson, pipe, string } from 'valibot'
-import { dollarRateSchema, subscriptionSchema } from '../domain/types'
+import { array, type InferOutput, literal, number, object, optional, parse, parseJson, pipe, string } from 'valibot'
+import { dollarRateSchema, salarySchema, subscriptionSchema } from '../domain/types'
 import { allTables, db } from './db'
 import { readRawStoredData } from './rawStoredData'
+import { allRecords } from './recordsContext'
 
 const BACKUP_VERSION = 1
 
@@ -24,6 +25,7 @@ const backupFileSchema = pipe(
     exportedAt: number(),
     subscriptions: array(subscriptionSchema),
     dollarRates: array(dollarRateSchema),
+    salaries: optional(array(salarySchema), []),
   }),
 )
 
@@ -52,11 +54,7 @@ function zipBackup(now: number, records: StoredRecords) {
 }
 
 export const exportBackup = (now: number) =>
-  db.transaction('r', allTables(), async () => {
-    const [subscriptions, dollarRates] = await Promise.all([db.subscriptions.toArray(), db.dollarRates.toArray()])
-
-    return zipBackup(now, { subscriptions, dollarRates })
-  })
+  db.transaction('r', allTables(), async () => zipBackup(now, await allRecords()))
 
 const exportRawBackup = async (now: number) => zipBackup(now, await readRawStoredData())
 
@@ -84,5 +82,9 @@ export function parseBackup(archive: Uint8Array): ParsedBackup {
 export const restoreBackup = (backup: ParsedBackup) =>
   db.transaction('rw', allTables(), async () => {
     await Promise.all(allTables().map((table) => table.clear()))
-    await Promise.all([db.subscriptions.bulkAdd(backup.subscriptions), db.dollarRates.bulkAdd(backup.dollarRates)])
+    await Promise.all([
+      db.subscriptions.bulkAdd(backup.subscriptions),
+      db.dollarRates.bulkAdd(backup.dollarRates),
+      db.salaries.bulkAdd(backup.salaries),
+    ])
   })

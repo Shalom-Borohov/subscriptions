@@ -18,6 +18,9 @@ export const perMonthShekels = ({ twelfths }: Spread) => Math.round(twelfths / (
 
 export const perYearShekels = ({ twelfths }: Spread) => Math.round(twelfths / MINOR_UNITS_IN_MAJOR)
 
+export const shareOfSalary = ({ twelfths }: Spread, salaryInMinorUnits: number) =>
+  twelfths / (salaryInMinorUnits * MONTHS_IN_YEAR)
+
 export const majorUnits = (amountInMinorUnits: number) => amountInMinorUnits / MINOR_UNITS_IN_MAJOR
 
 export const minorUnits = (amountInMajorUnits: number) => Math.round(amountInMajorUnits * MINOR_UNITS_IN_MAJOR)

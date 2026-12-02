@@ -7,12 +7,15 @@ import type { HomeEntry } from '../../domain/homeList'
 import type { Spread } from '../../domain/money'
 import type { BarPiece } from '../../domain/shares'
 import { HOME_COPY } from './copy'
+import { SalaryLine } from './SalaryLine'
 
 type MonthSummaryProps = {
   entries: HomeEntry[]
   pieces: BarPiece[]
   total: Spread
+  salaryInMinorUnits: number | undefined
   onOpenHistory: () => void
+  onOpenSettings: () => void
 }
 
 const barPiecesOf = (pieces: BarPiece[]) =>
@@ -23,7 +26,14 @@ const barPiecesOf = (pieces: BarPiece[]) =>
     shadeClass: `shade-${shade}`,
   }))
 
-export function MonthSummary({ entries, pieces, total, onOpenHistory }: MonthSummaryProps) {
+export function MonthSummary({
+  entries,
+  pieces,
+  total,
+  salaryInMinorUnits,
+  onOpenHistory,
+  onOpenSettings,
+}: MonthSummaryProps) {
   const barPieces = barPiecesOf(pieces)
   const barLabel = HOME_COPY.barLabel(barPieces.map(({ name, share }) => HOME_COPY.barShare(name, percentText(share))))
 
@@ -45,6 +55,9 @@ export function MonthSummary({ entries, pieces, total, onOpenHistory }: MonthSum
           <ChevronIcon />
         </span>
       </button>
+      {salaryInMinorUnits !== undefined && (
+        <SalaryLine total={total} salaryInMinorUnits={salaryInMinorUnits} onOpenSettings={onOpenSettings} />
+      )}
     </section>
   )
 }

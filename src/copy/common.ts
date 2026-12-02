@@ -29,6 +29,7 @@ export const COMMON_COPY = {
   dollarRateHint: 'כמה שקלים עולה דולר אחד. אפשר לשנות בהגדרות.',
   priceFormat: 'מחיר במספרים, למשל 54.90',
   rateFormat: 'שער במספרים, למשל 3.7',
+  salaryFormat: 'משכורת בשקלים שלמים, למשל 14000',
   startMonth: 'חודש התחלה',
   lastMonth: 'החודש האחרון',
   billingDay: 'יום חיוב',
