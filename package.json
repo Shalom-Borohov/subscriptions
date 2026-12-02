@@ -1,7 +1,7 @@
 {
   "name": "subscriptions",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -19,9 +19,15 @@
     "fflate": "^0.8.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^6.30.6",
-    "react-router-dom": "^6.30.6",
+    "react-router": "^7.18.3",
+    "react-router-dom": "^7.18.3",
     "valibot": "^1.5.0"
+  },
+  "overrides": {
+    "@ionic/react-router": {
+      "react-router": "$react-router",
+      "react-router-dom": "$react-router-dom"
+    }
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",

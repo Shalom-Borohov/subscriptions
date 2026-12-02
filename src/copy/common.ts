@@ -31,6 +31,7 @@ export const COMMON_COPY = {
   rateFormat: 'שער במספרים, למשל 3.7',
   salaryFormat: 'משכורת בשקלים שלמים, למשל 14000',
   startMonth: 'חודש התחלה',
+  lastMonth: 'החודש האחרון',
   billingDay: 'יום חיוב',
   noBillingDay: 'בלי',
   category: 'קטגוריה',

@@ -26,6 +26,18 @@ describe('subscriptions on the device', () => {
     ])
   })
 
+  it('adds one that already ended with its last month', async () => {
+    await addSubscription({ name: 'Netflix', terms: monthlyTerms('2025-11', 4690), endMonth: '2026-08' })
+
+    expect((await allRecords()).subscriptions[0].periods).toEqual([{ startMonth: '2025-11', endMonth: '2026-08' }])
+  })
+
+  it('refuses a last month before the start month', async () => {
+    await expect(
+      addSubscription({ name: 'Netflix', terms: monthlyTerms('2025-11', 4690), endMonth: '2025-10' }),
+    ).rejects.toThrow()
+  })
+
   it('lets two subscriptions share a name', async () => {
     await addSubscription({ name: 'ביטוח', terms: monthlyTerms('2025-01', 5000) })
     await addSubscription({ name: 'ביטוח', terms: monthlyTerms('2025-01', 9000) })

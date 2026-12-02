@@ -12,7 +12,6 @@ export const SUBSCRIPTION_COPY = {
   restartSubscription: 'חידוש המנוי',
   editDetails: 'עריכת פרטים',
   addBillingDay: 'הוספת יום חיוב',
-  lastMonth: 'החודש האחרון',
   fromMonthField: 'החל מחודש',
   barLabel: (name: string, percent: string) => `${name} הוא כ־${percent} מהסכום החודשי`,
   shareOfMonth: (percent: string) => `${percent} מהחודש`,

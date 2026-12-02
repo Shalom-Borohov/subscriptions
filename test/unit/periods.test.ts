@@ -6,6 +6,7 @@ import {
   isRunningIn,
   latestStartMonth,
   moveStart,
+  pastEndMonth,
   restartSubscription,
   runningMonths,
 } from '../../src/domain/periods'
@@ -47,6 +48,27 @@ describe('the default end month', () => {
 
   it('starts a new paid year in the renewal month', () => {
     expect(defaultEndMonth(insurance, '2027-03')).toBe('2028-02')
+  })
+})
+
+describe('the last month of one added after it ended', () => {
+  it('is last month for a monthly one', () => {
+    expect(pastEndMonth({ cycle: 'monthly', startMonth: '2025-11' }, '2026-12')).toBe('2026-11')
+  })
+
+  it('is the month before the latest renewal up to this month for a yearly one', () => {
+    expect(pastEndMonth({ cycle: 'yearly', renewalMonth: 11, startMonth: '2025-11' }, '2026-12')).toBe('2026-10')
+    expect(pastEndMonth({ cycle: 'yearly', renewalMonth: 11, startMonth: '2025-11' }, '2026-11')).toBe('2026-10')
+    expect(pastEndMonth({ cycle: 'yearly', renewalMonth: 11, startMonth: '2023-11' }, '2026-12')).toBe('2026-10')
+  })
+
+  it('is the month before the first renewal when none has come since a yearly one started', () => {
+    expect(pastEndMonth({ cycle: 'yearly', renewalMonth: 3, startMonth: '2025-03' }, '2026-02')).toBe('2026-02')
+  })
+
+  it('is never before the start month', () => {
+    expect(pastEndMonth({ cycle: 'monthly', startMonth: '2026-11' }, '2026-11')).toBe('2026-11')
+    expect(pastEndMonth({ cycle: 'monthly', startMonth: '2027-04' }, '2026-11')).toBe('2027-04')
   })
 })
 
