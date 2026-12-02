@@ -5,7 +5,7 @@ import { resetDb } from '../helpers/db'
 import { currentPath, renderAt } from '../helpers/renderAt'
 import { isolated } from '../helpers/bidi'
 import { modalShown, toastMessages } from '../helpers/overlays'
-import { monthlyTerms, subscription, yearlyTerms } from '../helpers/records'
+import { monthlyTerms, salary, subscription, yearlyTerms } from '../helpers/records'
 import { SAMPLE_NOW, sampleAppleTv, sampleNetflix, sampleRates, sampleSubscriptions } from '../helpers/sampleYear'
 import { seedRecords } from '../helpers/seed'
 
@@ -147,6 +147,54 @@ describe('home with the sample month', () => {
 
     expect(lineOf('חדר כושר')).toBe('מחר')
     expect(within(rowOf('Netflix')).getByText('₪54.90')).toBeInTheDocument()
+  })
+})
+
+describe('home against the salary', () => {
+  const SALARY_LINE = 'המנויים הם בערך 4% מהמשכורת, הגדרות'
+
+  it('says nothing about a salary before one is saved', async () => {
+    await openSampleHome()
+
+    expect(screen.queryByText(/מהמשכורת/)).not.toBeInTheDocument()
+  })
+
+  it('ends the top block with the share of this month\'s salary, after the yearly line', async () => {
+    await seedRecords(sampleSubscriptions, sampleRates, [salary('2026-01', 14000)])
+    renderAt('/')
+
+    const salaryLine = await screen.findByRole('button', { name: SALARY_LINE })
+    const yearlyLine = screen.getByRole('button', { name: /הוצאות לאורך זמן/ })
+
+    expect(within(salaryLine).getByText('≈ 4%')).toBeVisible()
+    expect(screen.queryByText(/14,000/)).not.toBeInTheDocument()
+    expect(yearlyLine.compareDocumentPosition(salaryLine)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+
+  it('shows an exact share when no dollar price is in the month', async () => {
+    await seedRecords([subscription({ name: 'חדר כושר', terms: [monthlyTerms('2025-01', 21900)] })], [], [
+      salary('2026-01', 10000),
+    ])
+    renderAt('/')
+
+    expect(await screen.findByRole('button', { name: 'המנויים הם 2% מהמשכורת, הגדרות' })).toBeVisible()
+  })
+
+  it('opens הגדרות from the salary line', async () => {
+    await seedRecords(sampleSubscriptions, sampleRates, [salary('2026-01', 14000)])
+    renderAt('/')
+
+    fireEvent.click(await screen.findByRole('button', { name: SALARY_LINE }))
+
+    await waitFor(() => expect(currentPath()).toBe('/settings'))
+  })
+
+  it('shows no salary line when nothing runs', async () => {
+    await seedRecords([sampleAppleTv], sampleRates, [salary('2026-01', 14000)])
+    renderAt('/')
+
+    expect(await screen.findByText('אין מנויים פעילים')).toBeVisible()
+    expect(screen.queryByText(/מהמשכורת/)).not.toBeInTheDocument()
   })
 })
 

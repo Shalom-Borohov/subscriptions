@@ -7,6 +7,7 @@ import {
   maxValue,
   minLength,
   minValue,
+  multipleOf,
   number,
   object,
   optional,
@@ -17,6 +18,7 @@ import {
   transform,
   trim,
 } from 'valibot'
+import { minorUnits } from './money'
 
 const MINIMUM_NAME_LENGTH = 1
 
@@ -49,6 +51,10 @@ export const CATEGORY_MAX_LENGTH = 40
 export const PAID_WITH_MAX_LENGTH = 40
 
 export const NOTE_MAX_LENGTH = 1000
+
+export const MAXIMUM_SALARY_SHEKELS = 1_000_000
+
+const WHOLE_SHEKEL = 1
 
 const nameSchema = pipe(string(), trim(), minLength(MINIMUM_NAME_LENGTH), maxLength(NAME_MAX_LENGTH))
 
@@ -122,7 +128,21 @@ export const dollarRateSchema = object({
 
 export type DollarRate = InferOutput<typeof dollarRateSchema>
 
+export const salarySchema = object({
+  fromMonth: monthKeySchema,
+  amountInMinorUnits: pipe(
+    number(),
+    integer(),
+    multipleOf(minorUnits(WHOLE_SHEKEL)),
+    minValue(minorUnits(WHOLE_SHEKEL)),
+    maxValue(minorUnits(MAXIMUM_SALARY_SHEKELS)),
+  ),
+})
+
+export type Salary = InferOutput<typeof salarySchema>
+
 export type Records = {
   subscriptions: Subscription[]
   dollarRates: DollarRate[]
+  salaries: Salary[]
 }

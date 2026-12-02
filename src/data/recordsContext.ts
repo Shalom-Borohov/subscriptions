@@ -8,8 +8,14 @@ export const readSubscriptions = () => db.subscriptions.toArray()
 
 export const readDollarRates = () => db.dollarRates.orderBy('fromMonth').toArray()
 
-export async function allRecords(): Promise<Records> {
-  const [subscriptions, dollarRates] = await Promise.all([readSubscriptions(), readDollarRates()])
+export const readSalaries = () => db.salaries.orderBy('fromMonth').toArray()
 
-  return { subscriptions, dollarRates }
+export async function allRecords(): Promise<Records> {
+  const [subscriptions, dollarRates, salaries] = await Promise.all([
+    readSubscriptions(),
+    readDollarRates(),
+    readSalaries(),
+  ])
+
+  return { subscriptions, dollarRates, salaries }
 }

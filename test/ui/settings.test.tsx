@@ -4,11 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MAX_BACKUP_FILE_BYTES } from '../../src/data/backup'
 import { setDollarRate } from '../../src/data/ratesRepo'
 import { allRecords } from '../../src/data/recordsContext'
+import { setSalary } from '../../src/data/salaryRepo'
 import { addSubscription } from '../../src/data/subscriptionsRepo'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
 import { alertShown, clickAlertButton, toastMessages } from '../helpers/overlays'
-import { dollarRate, monthlyTerms, subscription } from '../helpers/records'
+import { dollarRate, monthlyTerms, salary, subscription } from '../helpers/records'
 import { renderAt } from '../helpers/renderAt'
 import { SAMPLE_NOW } from '../helpers/sampleYear'
 
@@ -26,7 +27,7 @@ describe('settings', () => {
     expect(await screen.findByText('2 מנויים')).toBeVisible()
     expect(screen.getByRole('heading', { level: 1, name: 'הגדרות' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'ייצוא גיבוי' })).toBeVisible()
-    expect(screen.getByText(/^גרסה 0\.1\.0/)).toBeInTheDocument()
+    expect(screen.getByText(/^גרסה 0\.2\.0/)).toBeInTheDocument()
   })
 
   it('refuses a file too large to be a backup without reading it', async () => {
@@ -92,6 +93,56 @@ describe('the dollar rate in settings', () => {
 
     fireEvent.change(newRate, { target: { value: '3.6543' } })
     expect(screen.queryByText('שער במספרים, למשל 3.7')).not.toBeInTheDocument()
+  })
+})
+
+describe('the salary in settings', () => {
+  it('offers a field before any salary is saved', async () => {
+    renderAt('/settings')
+
+    expect(await screen.findByRole('heading', { level: 2, name: 'משכורת' })).toBeVisible()
+    expect(screen.getByText('עוד לא נשמרה משכורת. משכורת נטו לחודש מראה כמה ממנה הולך למנויים.')).toBeVisible()
+    expect(screen.getByLabelText('משכורת לחודש')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'שמירת המשכורת' })).toBeDisabled()
+  })
+
+  it('saves the salary from this month on and shows it', async () => {
+    await setSalary(salary('2026-03', 12000))
+    renderAt('/settings')
+
+    expect(await screen.findByText('₪12,000')).toBeVisible()
+
+    fireEvent.change(screen.getByLabelText('משכורת חדשה'), { target: { value: '14,000' } })
+    fireEvent.click(screen.getByRole('button', { name: 'שמירת המשכורת' }))
+
+    await waitFor(async () =>
+      expect((await allRecords()).salaries).toEqual([salary('2026-03', 12000), salary('2026-11', 14000)]),
+    )
+    expect(await screen.findByText('₪14,000')).toBeVisible()
+    await waitFor(() => expect(toastMessages()).toContain('המשכורת נשמרה'))
+  })
+
+  it('saves a salary with the return key', async () => {
+    renderAt('/settings')
+
+    const newSalary = await screen.findByLabelText('משכורת לחודש')
+
+    expect(newSalary).toHaveAttribute('inputmode', 'numeric')
+    fireEvent.change(newSalary, { target: { value: '14000' } })
+    fireEvent.keyDown(newSalary, { key: 'Enter' })
+
+    await waitFor(async () => expect((await allRecords()).salaries).toEqual([salary('2026-11', 14000)]))
+  })
+
+  it('says how to write a salary it cannot read once the field is left', async () => {
+    renderAt('/settings')
+
+    const newSalary = await screen.findByLabelText('משכורת לחודש')
+
+    fireEvent.change(newSalary, { target: { value: '14000.5' } })
+    fireEvent.blur(newSalary)
+
+    expect(newSalary).toHaveAccessibleDescription('משכורת בשקלים שלמים, למשל 14000')
   })
 })
 

@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { setDollarRate } from '../../src/data/ratesRepo'
 import { allRecords } from '../../src/data/recordsContext'
+import { setSalary } from '../../src/data/salaryRepo'
 import { addSubscription, deleteSubscription, updateSubscription } from '../../src/data/subscriptionsRepo'
 import { endSubscription } from '../../src/domain/periods'
 import { changeTerms } from '../../src/domain/terms'
 import { resetDb } from '../helpers/db'
-import { dollarRate, monthlyTerms, yearlyTerms } from '../helpers/records'
+import { dollarRate, monthlyTerms, salary, yearlyTerms } from '../helpers/records'
 
 beforeEach(resetDb)
 
@@ -82,5 +83,19 @@ describe('the dollar rate', () => {
     await setDollarRate(dollarRate('2026-11', 3.6))
 
     expect((await allRecords()).dollarRates).toEqual([dollarRate('2026-01', 3.7), dollarRate('2026-11', 3.6)])
+  })
+})
+
+describe('the salary', () => {
+  it('replaces the salary of the same month and keeps earlier ones', async () => {
+    await setSalary(salary('2026-03', 12000))
+    await setSalary(salary('2026-11', 13000))
+    await setSalary(salary('2026-11', 14000))
+
+    expect((await allRecords()).salaries).toEqual([salary('2026-03', 12000), salary('2026-11', 14000)])
+  })
+
+  it('refuses a salary above a million shekels', () => {
+    expect(() => setSalary(salary('2026-11', 1000001))).toThrow()
   })
 })
