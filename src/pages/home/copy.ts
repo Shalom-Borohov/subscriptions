@@ -1,7 +1,13 @@
+import { isolate } from '../../copy/bidi'
+
 export const HOME_COPY = {
   newSubscription: 'מנוי חדש',
   moreDetails: 'עוד פרטים',
-  moreDetailsLine: 'חודש התחלה, יום חיוב, קטגוריה, אמצעי תשלום, הערה',
+  moreDetailsLine: 'התחלה וסיום, יום חיוב, קטגוריה, אמצעי תשלום, הערה',
+  subscriptionState: 'מצב המנוי',
+  running: 'פעיל',
+  ended: 'הסתיים',
+  addedToEnded: (name: string) => `${isolate(name)} נוסף למנויים שהסתיימו`,
   activeSubscriptions: 'מנויים פעילים',
   noActiveSubscriptions: 'אין מנויים פעילים',
   listOrder: 'סדר הרשימה',

@@ -23,14 +23,16 @@ import { COMMON_COPY } from '../../copy/common'
 import { useRecords } from '../../data/hooks'
 import { addSubscription } from '../../data/subscriptionsRepo'
 import { categoryChoices, paidWithChoices } from '../../domain/categories'
-import { monthNumber, monthOf } from '../../domain/month'
+import { type MonthKey, monthNumber, monthOf } from '../../domain/month'
+import { pastEndMonth } from '../../domain/periods'
 import { HOME_COPY } from './copy'
+import { EndFields } from './EndFields'
 import './newSubscription.css'
 
 type NewSubscriptionSheetProps = {
   isOpen: boolean
   onClose: () => void
-  onSaved: (name: string) => void
+  onSaved: (name: string, isEnded: boolean) => void
 }
 
 const NEXT_ENTER_KEY_HINT = 'next'
@@ -60,10 +62,19 @@ function NewSubscriptionForm({ onClose, onSaved, nameRef, name, onNameChange }: 
   const [details, setDetails] = useState(() => emptyDetails(thisMonth))
   const [isMoreOpen, setMoreOpen] = useState(false)
   const [isRenewalPicked, setRenewalPicked] = useState(false)
+  const [isEnded, setEnded] = useState(false)
+  const [pickedLastMonth, setPickedLastMonth] = useState<MonthKey>()
   const [isSaving, setSaving] = useState(false)
   const subscriptions = records?.subscriptions ?? []
   const hasRate = hasDollarRate(records)
   const canSave = name.trim() !== '' && isDraftReady(terms, hasRate, details.startMonth) && !isSaving
+
+  const presetLastMonth = pastEndMonth(
+    { cycle: terms.cycle, renewalMonth: renewalMonthOfDraft(terms), startMonth: details.startMonth },
+    thisMonth,
+  )
+
+  const lastMonth = pickedLastMonth ?? presetLastMonth
 
   function changeTerms(changed: TermsDraft) {
     if (changed.renewalMonth !== terms.renewalMonth) {
@@ -78,7 +89,19 @@ function NewSubscriptionForm({ onClose, onSaved, nameRef, name, onNameChange }: 
       setTerms({ ...terms, renewalMonth: monthNumber(changed.startMonth) })
     }
 
+    if (pickedLastMonth && pickedLastMonth < changed.startMonth) {
+      setPickedLastMonth(changed.startMonth)
+    }
+
     setDetails(changed)
+  }
+
+  function changeLastMonth(month: MonthKey) {
+    setPickedLastMonth(month)
+
+    if (month < details.startMonth) {
+      changeDetails({ ...details, startMonth: month })
+    }
   }
 
   function moveToPrice(event: KeyboardEvent<HTMLInputElement>) {
@@ -107,10 +130,11 @@ function NewSubscriptionForm({ onClose, onSaved, nameRef, name, onNameChange }: 
             category: details.category,
             paidWith: details.paidWith,
             note: details.note,
+            endMonth: isEnded ? lastMonth : undefined,
           },
           firstRateOfDraft(terms, hasRate, thisMonth),
         ),
-      () => onSaved(name.trim()),
+      () => onSaved(name.trim(), isEnded),
       () => setSaving(false),
     )
   }
@@ -152,6 +176,15 @@ function NewSubscriptionForm({ onClose, onSaved, nameRef, name, onNameChange }: 
             <DetailsFields
               draft={details}
               defaultStartMonth={thisMonth}
+              afterStartMonth={
+                <EndFields
+                  isEnded={isEnded}
+                  lastMonth={lastMonth}
+                  presetLastMonth={presetLastMonth}
+                  onEndedChange={setEnded}
+                  onLastMonthChange={changeLastMonth}
+                />
+              }
               categoryChoices={categoryChoices(subscriptions)}
               paidWithChoices={paidWithChoices(subscriptions)}
               onChange={changeDetails}

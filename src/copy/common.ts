@@ -30,6 +30,7 @@ export const COMMON_COPY = {
   priceFormat: 'מחיר במספרים, למשל 54.90',
   rateFormat: 'שער במספרים, למשל 3.7',
   startMonth: 'חודש התחלה',
+  lastMonth: 'החודש האחרון',
   billingDay: 'יום חיוב',
   noBillingDay: 'בלי',
   category: 'קטגוריה',

@@ -1,45 +1,18 @@
-import { IonApp } from '@ionic/react'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { setDollarRate } from '../../src/data/ratesRepo'
-import { RecordsProvider } from '../../src/data/RecordsProvider'
 import { allRecords } from '../../src/data/recordsContext'
 import { holdKeyboard } from '../../src/components/keyboardHold'
-import { NewSubscriptionSheet } from '../../src/pages/home/NewSubscriptionSheet'
 import { freezeDate } from '../helpers/clock'
 import { focusedTextField } from '../helpers/keyboard'
 import { resetDb } from '../helpers/db'
+import { nameField, openSheet, priceField, saveButton, typeNameAndPrice } from '../helpers/newSubscriptionSheet'
 import { dollarRate, monthlyTerms, yearlyTerms } from '../helpers/records'
 import { SAMPLE_NOW } from '../helpers/sampleYear'
 
 freezeDate(SAMPLE_NOW)
 
 beforeEach(resetDb)
-
-function openSheet() {
-  const onSaved = vi.fn()
-
-  render(
-    <IonApp>
-      <RecordsProvider>
-        <NewSubscriptionSheet isOpen onClose={() => {}} onSaved={onSaved} />
-      </RecordsProvider>
-    </IonApp>,
-  )
-
-  return onSaved
-}
-
-const nameField = () => screen.findByLabelText('שם')
-
-const priceField = () => screen.getByLabelText('מחיר')
-
-const saveButton = () => screen.getByRole('button', { name: 'שמירה' })
-
-async function typeNameAndPrice(name: string, price: string) {
-  fireEvent.change(await nameField(), { target: { value: name } })
-  fireEvent.change(priceField(), { target: { value: price } })
-}
 
 describe('the new subscription sheet', () => {
   it('shows only the name, the price and the two switches until עוד פרטים opens', async () => {
@@ -52,7 +25,7 @@ describe('the new subscription sheet', () => {
 
     const more = screen.getByRole('button', { name: /עוד פרטים/ })
 
-    expect(more).toHaveTextContent('חודש התחלה')
+    expect(more).toHaveTextContent(/^עוד פרטיםהתחלה וסיום, /)
     fireEvent.click(more)
 
     expect(screen.getByLabelText('יום חיוב')).toBeInTheDocument()
@@ -88,7 +61,7 @@ describe('the new subscription sheet', () => {
     await typeNameAndPrice('Netflix', '54.90')
     fireEvent.click(saveButton())
 
-    await waitFor(() => expect(onSaved).toHaveBeenCalledWith('Netflix'))
+    await waitFor(() => expect(onSaved).toHaveBeenCalledWith('Netflix', false))
 
     const [stored] = (await allRecords()).subscriptions
 
