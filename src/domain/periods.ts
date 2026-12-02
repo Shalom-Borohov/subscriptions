@@ -1,6 +1,7 @@
 import { addMonths, earliestOf, laterOf, type MonthKey, monthNumber, monthsFromNewest } from './month'
+import { MONTHS_IN_YEAR } from './money'
 import { changeTerms, termsShownIn } from './terms'
-import type { Period, Subscription, Terms } from './types'
+import type { Cycle, Period, Subscription, Terms } from './types'
 
 class MonthOutOfRangeError extends Error {
   constructor(month: MonthKey) {
@@ -45,6 +46,23 @@ export function defaultEndMonth(subscription: Subscription, thisMonth: MonthKey)
     cycle === 'yearly' && renewalMonth !== undefined ? monthBeforeNextRenewal(renewalMonth, thisMonth) : thisMonth
 
   return laterOf(lastPaidMonth, earliestEndMonth(subscription))
+}
+
+type PastRun = {
+  cycle: Cycle
+  renewalMonth?: number
+  startMonth: MonthKey
+}
+
+export function pastEndMonth({ cycle, renewalMonth, startMonth }: PastRun, thisMonth: MonthKey) {
+  const yearAgo = addMonths(thisMonth, -MONTHS_IN_YEAR)
+
+  const lastPaidMonth =
+    cycle === 'yearly' && renewalMonth !== undefined
+      ? monthBeforeNextRenewal(renewalMonth, laterOf(yearAgo, startMonth))
+      : addMonths(thisMonth, -1)
+
+  return laterOf(lastPaidMonth, startMonth)
 }
 
 export function endSubscription(subscription: Subscription, endMonth: MonthKey): Subscription {

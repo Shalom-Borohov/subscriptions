@@ -26,7 +26,7 @@ describe('settings', () => {
     expect(await screen.findByText('2 מנויים')).toBeVisible()
     expect(screen.getByRole('heading', { level: 1, name: 'הגדרות' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'ייצוא גיבוי' })).toBeVisible()
-    expect(screen.getByText(/^גרסה 0\.1\.1/)).toBeInTheDocument()
+    expect(screen.getByText(/^גרסה 0\.2\.1/)).toBeInTheDocument()
   })
 
   it('refuses a file too large to be a backup without reading it', async () => {
