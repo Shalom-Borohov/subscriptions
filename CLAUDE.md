@@ -16,7 +16,7 @@
 
 - `docs/specs/2026-11-30-subscriptions-design.md`: numbered decisions. Add new behaviour there as a new numbered decision.
 - `PRODUCT.md`: product principles.
-- `.impeccable/surfaces/src-app-tsx.md` and the chosen sketches in `.impeccable/mocks/decision/` (`look-bar.html`, `home-switch.html`, `add-short.html`, `sub-price.html`, `history-rows.html`, `icon-bar.html`): the visual system ("One bar"). Screens are checked at 375×647, the owner's iPhone SE as a Home Screen app.
+- The visual system is "One bar". Screens are checked at 375×647, the owner's iPhone SE as a Home Screen app.
 
 ## Architecture
 
